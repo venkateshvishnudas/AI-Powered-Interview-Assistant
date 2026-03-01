@@ -4,8 +4,8 @@ import { selectFilteredSorted, setSearch, setSort } from '../slices/candidatesSl
 
 export default function CandidatesTable({ onOpen }: { onOpen: (id: string) => void }) {
   const dispatch = useAppDispatch()
-  const data = useAppSelector(selectFilteredSorted)
-  const { search, sortBy, sortDir } = useAppSelector(s => s.candidates)
+  const candidatesData = useAppSelector(selectFilteredSorted)
+  const { search, sortBy, sortDir } = useAppSelector(state => state.candidates)
 
   const columns = [
     { title: 'Name', dataIndex: 'name' },
@@ -32,8 +32,8 @@ export default function CandidatesTable({ onOpen }: { onOpen: (id: string) => vo
         />
         <Select
           value={`${sortBy}:${sortDir}`}
-          onChange={(val) => {
-            const [by, dir] = val.split(':') as any
+          onChange={(value) => {
+            const [by, dir] = value.split(':') as [string, string]
             dispatch(setSort({ by, dir }))
           }}
           style={{ width: 180 }}
@@ -47,7 +47,7 @@ export default function CandidatesTable({ onOpen }: { onOpen: (id: string) => vo
           ]}
         />
       </div>
-      <Table dataSource={data} columns={columns} rowKey="id" pagination={{ pageSize: 5 }} />
+      <Table dataSource={candidatesData} columns={columns} rowKey="id" pagination={{ pageSize: 5 }} />
     </div>
   )
 }

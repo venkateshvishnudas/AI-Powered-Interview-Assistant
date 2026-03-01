@@ -8,7 +8,7 @@ const { Header, Content, Footer } = Layout
 
 export default function App() {
   const [tab, setTab] = useState("interviewee")
-  const interview = useAppSelector((s) => s.interview)
+  const interview = useAppSelector((state) => state.interview)
   const [showModal, setShowModal] = useState(false)
 
   useEffect(() => {
