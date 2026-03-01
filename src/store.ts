@@ -22,10 +22,10 @@ const persistConfig = {
 const persistedReducer = persistReducer(persistConfig, rootReducer)
 
 export const store = configureStore({
-  reducer: persistedReducer, // ✅ no weird casting
+  reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      serializableCheck: false, // ✅ required for redux-persist
+      serializableCheck: false, // Required for redux-persist
     }),
 })
 
