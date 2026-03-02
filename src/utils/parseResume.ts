@@ -26,8 +26,10 @@ export async function parseResume(file: File): Promise<ResumeFields> {
     throw new Error(e?.message ?? 'Failed to read file')
   }
 
-  const email = text.match(emailRe)?.[1]
-  const phone = text.match(phoneRe)?.[1]?.replace(/\s+/g, ' ')
+  const emailMatch = text.match(emailRe)
+  const phoneMatch = text.match(phoneRe)
+  const email = emailMatch ? emailMatch[1] : undefined
+  const phone = phoneMatch ? phoneMatch[1].replace(/\s+/g, ' ') : undefined
   let name: string | undefined
   const nameLabel = text.match(nameLabelRe)?.[1]
   if (nameLabel) name = sanitize(nameLabel)

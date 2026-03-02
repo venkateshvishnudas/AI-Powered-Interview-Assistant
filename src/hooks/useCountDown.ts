@@ -22,9 +22,15 @@ export function useCountdown(deadlineISO?: string | null, onTimeout?: () => void
       return
     }
 
+    const deadlineMs = Date.parse(deadlineISO)
+    if (isNaN(deadlineMs)) {
+      console.error("Invalid deadlineISO format")
+      setRemaining(null)
+      return
+    }
+
     // reset “fired” flag for the new deadline
     firedForDeadline.current = null
-    const deadlineMs = Date.parse(deadlineISO)
 
     const tick = () => {
       const now = Date.now()
