@@ -15,6 +15,16 @@ export default function ResumeUpload() {
     multiple: false,
     accept: '.pdf,.docx',
     beforeUpload: async (file: File) => {
+      const isPdfOrDocx = file.type === 'application/pdf' || file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      const isLt2M = file.size / 1024 / 1024 < 2
+      if (!isPdfOrDocx) {
+        message.error('You can only upload PDF or DOCX files!')
+        return Upload.LIST_IGNORE
+      }
+      if (!isLt2M) {
+        message.error('File must be smaller than 2MB!')
+        return Upload.LIST_IGNORE
+      }
       dispatch(startParsing({ fileName: file.name }))
       try {
         const parsed = await parseResume(file)
