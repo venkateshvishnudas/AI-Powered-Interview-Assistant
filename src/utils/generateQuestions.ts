@@ -1,7 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai"
 import type { QA } from "../slices/interviewSlice"
 
-const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY!)
+const genAI = new GoogleGenerativeAI(process.env.VITE_GEMINI_API_KEY!)
 const model = genAI.getGenerativeModel({ model: "gemini-2.5-pro" })
 
 const limits: Record<"easy" | "medium" | "hard", number> = {
