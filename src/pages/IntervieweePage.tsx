@@ -274,18 +274,20 @@ export default function IntervieweePage() {
         }
       >
         <ChatWindow messages={messages} />
-        <Space.Compact style={{ marginTop: 12, width: "100%" }}>
-          <Input
-            placeholder="Type your answer..."
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onPressEnter={handleUserSubmit}
-            disabled={loading}
-          />
-          <Button type="primary" onClick={handleUserSubmit} disabled={loading}>
-            Send
-          </Button>
-        </Space.Compact>
+        <Input
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onPressEnter={handleUserSubmit}
+          placeholder="Type your answer..."
+          disabled={interview.status !== "running"}
+        />
+        <Button
+          type="primary"
+          onClick={handleUserSubmit}
+          disabled={interview.status !== "running"}
+        >
+          Submit
+        </Button>
       </Card>
     </Space>
   )

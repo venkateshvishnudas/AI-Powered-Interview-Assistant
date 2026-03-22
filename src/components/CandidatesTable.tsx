@@ -1,13 +1,14 @@
 import { Table, Input, Select, Button } from 'antd'
 import { useAppDispatch, useAppSelector } from '../store'
 import { selectFilteredSorted, setSearch, setSort } from '../slices/candidatesSlice'
+import { useMemo } from 'react'
 
 export default function CandidatesTable({ onOpen }: { onOpen: (id: string) => void }) {
   const dispatch = useAppDispatch()
   const data = useAppSelector(selectFilteredSorted)
   const { search, sortBy, sortDir } = useAppSelector(s => s.candidates)
 
-  const columns = [
+  const columns = useMemo(() => [
     { title: 'Name', dataIndex: 'name' },
     { title: 'Email', dataIndex: 'email' },
     { title: 'Phone', dataIndex: 'phone' },
@@ -19,7 +20,7 @@ export default function CandidatesTable({ onOpen }: { onOpen: (id: string) => vo
         <Button type="link" onClick={() => onOpen(record.id)}>View</Button>
       ),
     },
-  ]
+  ], [onOpen])
 
   return (
     <div>
